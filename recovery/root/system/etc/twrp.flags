@@ -4,11 +4,6 @@
 
 # mount point          fstype  device                                     device2                 flags
 
-# Logical partitions
-/system_ext            ext4    system_ext                                                         flags=display="System_EXT"
-/system_dlkm           ext4    system_dlkm                                                        flags=display="System_DLKM"
-/vendor_dlkm           ext4    vendor_dlkm                                                        flags=display="Vendor_DLKM"
-
 # Metadata/Cache/Misc Properties
 /metadata              f2fs    /dev/block/bootdevice/by-name/metadata                             flags=display="Metadata";backup=1;wrappedkey;wipeingui=0
 /cache                 ext4    /dev/block/bootdevice/by-name/rescue                               flags=display="Cache";formattable;wipeduringfactoryreset
@@ -43,5 +38,5 @@
 /efsg                  emmc    /dev/block/bootdevice/by-name/fsg                                  flags=backup=1;subpartitionof=/efs1
 
 # Removable Storage
-/storage               auto    /data/media/0                                                      flags=display="Internal Storage";backup=1;usermrf;fsflags="bind,utf8";removable
+/storage               auto    /data/media/0                                                      flags=display="Internal Storage";usermrf;fsflags="bind,utf8";removable
 /usb_otg               auto    /dev/block/sdg1                            /dev/block/sdg         flags=display="USB-Storage";fsflags=utf8;storage;wipeingui;removable

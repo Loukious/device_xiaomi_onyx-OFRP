@@ -65,15 +65,16 @@ on fs
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
-    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode 5
-    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode idle 2>/dev/null
-    wait /sys/class/udc/${ro.boot.usbcontroller} 5
-    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral 2>/dev/null
-    wait /sys/class/udc/${ro.boot.usbcontroller} 1 5
-    
+    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
     # USB Role Switch - Set to Device Mode (for ADB/MTP)
-    write /sys/class/usb_role/a600000.dwc3-role-switch/role device 2>/dev/null
-    write /sys/class/usb_role/a600000.ssusb-role-switch/role device 2>/dev/null
+    write /sys/class/usb_role/a600000.dwc3-role-switch/role device
+    write /sys/class/usb_role/a600000.ssusb-role-switch/role device
+
+on property:twrp.modules.loaded=true && property:sys.usb.ffs.ready=1 && property:sys.usb.config=adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+
+on property:twrp.modules.loaded=true && property:sys.usb.ffs.ready=1 && property:sys.usb.config=fastboot && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
 
 on property:sys.usb.config=none && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/UDC "none"

@@ -92,7 +92,7 @@ BOARD_RECOVERYIMAGE_PARTITION_SIZE := 104857600
 BOARD_SUPER_PARTITION_SIZE                      := 11811160064
 BOARD_SUPER_PARTITION_GROUPS                    := qti_dynamic_partitions
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE               := 11806965760
-BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST     := system system_ext product vendor vendor_dlkm odm
+BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST     := system system_ext system_dlkm product vendor vendor_dlkm odm
 
 # File systems
 TARGET_USERIMAGES_USE_EXT4 := true
@@ -169,8 +169,8 @@ TW_SUPPORT_INPUT_AIDL_HAPTICS_FQNAME   := "IVibrator/vibratorfeature"
 TW_SUPPORT_INPUT_AIDL_HAPTICS_FIX_OFF  := true
 TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
 TW_SCREEN_BLANK_ON_BOOT                := true
-TW_LOAD_VENDOR_MODULES                 := "adsp_loader_dlkm.ko nt38771_touch.ko nxp-nci.ko xiaomi_touch.ko"
+TW_LOAD_VENDOR_MODULES                 := "adsp_loader_dlkm.ko nt36532_touch.ko nt38771_touch.ko nxp-nci.ko xiaomi_touch.ko"
 TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI     := true
 TW_LOAD_PREBUILT_MODULES_AT_FIRST      := true
-TW_CUSTOM_CPU_TEMP_PATH                := "/sys/class/thermal/thermal_zone48/temp" # CPU-0-0-0
+TW_CUSTOM_CPU_TEMP_PATH                := "/sys/class/thermal/thermal_zone21/temp" # cpu-0-0-0
 TW_BACKUP_EXCLUSIONS                   := /data/fonts

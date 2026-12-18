@@ -45,9 +45,7 @@ on fs
     mkdir /config/usb_gadget/g1/functions/ffs.adb
     mkdir /config/usb_gadget/g1/functions/ffs.fastboot
     mkdir /config/usb_gadget/g1/configs/b.1 0770
-    mkdir /config/usb_gadget/g2/configs/b.1 0770
     mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770
-    mkdir /config/usb_gadget/g2/configs/b.1/strings/0x409 0770
     write /config/usb_gadget/g1/configs/b.1/MaxPower 900
     write /config/usb_gadget/g1/os_desc/b_vendor_code 0x1
     write /config/usb_gadget/g1/os_desc/qw_sign "MSFT100"
@@ -173,7 +171,7 @@ on property:sys.usb.config=mass_storage && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/idVendor 0x18D1
     write /config/usb_gadget/g1/idProduct 0x4EE0
-    mkdir /config/usb_gadget/g1/functions/mass_storage.1 2>/dev/null
+    mkdir /config/usb_gadget/g1/functions/mass_storage.1
     write /config/usb_gadget/g1/functions/mass_storage.1/lun.0/file /dev/block/sdg1
     symlink /config/usb_gadget/g1/functions/mass_storage.1 /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
@@ -181,12 +179,12 @@ on property:sys.usb.config=mass_storage && property:sys.usb.configfs=1
 
 # USB OTG Host Mode Trigger
 on property:twrp.usb_otg=1
-    write /sys/class/usb_role/a600000.dwc3-role-switch/role host 2>/dev/null
-    write /sys/class/usb_role/a600000.ssusb-role-switch/role host 2>/dev/null
+    write /sys/class/usb_role/a600000.dwc3-role-switch/role host
+    write /sys/class/usb_role/a600000.ssusb-role-switch/role host
     setprop sys.usb.config mass_storage
 
 # USB OTG Device Mode Trigger
 on property:twrp.usb_otg=0
-    write /sys/class/usb_role/a600000.dwc3-role-switch/role device 2>/dev/null
-    write /sys/class/usb_role/a600000.ssusb-role-switch/role device 2>/dev/null
+    write /sys/class/usb_role/a600000.dwc3-role-switch/role device
+    write /sys/class/usb_role/a600000.ssusb-role-switch/role device
     setprop sys.usb.config adb
